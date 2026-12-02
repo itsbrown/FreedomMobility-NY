@@ -26,6 +26,7 @@ export default defineConfig({
         'https://freedommobilityny.com/',
         'https://freedommobilityny.com/locations/',
         'https://freedommobilityny.com/stairlifts/',
+        'https://freedommobilityny.com/stairlift-repair/',
         'https://freedommobilityny.com/ramps/',
         'https://freedommobilityny.com/resources/',
       ],

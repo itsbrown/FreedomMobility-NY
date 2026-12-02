@@ -1,0 +1,181 @@
+---
+interface Props {
+  source?: string;
+  subject?: string;
+  subjectPrefix?: string;
+  defaultInterest?: string;
+  submitLabel?: string;
+  formId?: string;
+}
+
+const {
+  source = 'Website - Contact Form',
+  subject = 'New Contact Form Submission - Freedom Mobility NY',
+  subjectPrefix = 'Website Contact',
+  defaultInterest = '',
+  submitLabel = 'Submit Request',
+  formId = 'contact-form',
+} = Astro.props;
+
+const interests = [
+  'Stairlift',
+  'Ramp',
+  'Vertical Platform Lift',
+  'Service / Repair',
+  'Other / Home Modification',
+];
+---
+
+<!-- Load reCAPTCHA v3 script (required for invisible CAPTCHA when enabled in Formspree) -->
+<!-- Replace the key via PUBLIC_RECAPTCHA_SITE_KEY env var -->
+<script src={`https://www.google.com/recaptcha/api.js?render=${import.meta.env.PUBLIC_RECAPTCHA_SITE_KEY}`}></script>
+
+<form
+  id={formId}
+  action={import.meta.env.PUBLIC_FORMSPREE_ENDPOINT}
+  method="POST"
+  class="space-y-5"
+  data-fm-contact-form
+  data-subject-prefix={subjectPrefix}
+>
+  <!-- Formspree specific fields -->
+  <input type="hidden" name="_subject" value={subject} />
+  <input type="hidden" name="_next" value="https://freedommobilityny.com/success/" />
+  <input type="hidden" name="source" value={source} />
+
+  <!-- reCAPTCHA response token (populated by the script below when CAPTCHA is enabled) -->
+  <input type="hidden" name="g-recaptcha-response" id={`${formId}-g-recaptcha-response`} class="g-recaptcha-response" />
+
+  <!-- Honeypot for spam protection (Formspree also has its own) -->
+  <div class="hidden" aria-hidden="true">
+    <label for={`${formId}-bot-field`}>Don’t fill this out if you're human:</label>
+    <input id={`${formId}-bot-field`} type="text" name="_gotcha" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+    <div>
+      <label class="block text-sm font-medium mb-1.5 text-slate-700" for={`${formId}-name`}>Full Name</label>
+      <input id={`${formId}-name`} type="text" name="name" required class="w-full border border-slate-300 focus:border-sky-400 focus:ring-1 focus:ring-sky-400 rounded-lg px-4 py-2.5 text-sm" placeholder="Jane Smith" />
+    </div>
+    <div>
+      <label class="block text-sm font-medium mb-1.5 text-slate-700" for={`${formId}-phone`}>Phone Number</label>
+      <input id={`${formId}-phone`} type="tel" name="phone" required class="w-full border border-slate-300 focus:border-sky-400 focus:ring-1 focus:ring-sky-400 rounded-lg px-4 py-2.5 text-sm" placeholder="(585) 555-1234" />
+    </div>
+  </div>
+
+  <div>
+    <label class="block text-sm font-medium mb-1.5 text-slate-700" for={`${formId}-email`}>Email Address</label>
+    <input id={`${formId}-email`} type="email" name="email" required class="w-full border border-slate-300 focus:border-sky-400 focus:ring-1 focus:ring-sky-400 rounded-lg px-4 py-2.5 text-sm" placeholder="you@example.com" />
+  </div>
+
+  <div>
+    <label class="block text-sm font-medium mb-1.5 text-slate-700" for={`${formId}-interest`}>What are you interested in? (optional)</label>
+    <select id={`${formId}-interest`} name="interest" class="w-full border border-slate-300 focus:border-sky-400 focus:ring-1 focus:ring-sky-400 rounded-lg px-4 py-2.5 text-sm bg-white">
+      <option value="">Please select...</option>
+      {interests.map((interest) => (
+        <option value={interest} selected={interest === defaultInterest}>{interest}</option>
+      ))}
+    </select>
+  </div>
+
+  <div>
+    <label class="block text-sm font-medium mb-1.5 text-slate-700" for={`${formId}-message`}>Message / Additional Details</label>
+    <textarea id={`${formId}-message`} name="message" rows="4" class="w-full border border-slate-300 focus:border-sky-400 focus:ring-1 focus:ring-sky-400 rounded-lg px-4 py-2.5 text-sm" placeholder="Tell us about your staircase, entryway, or current equipment..."></textarea>
+  </div>
+
+  <button
+    type="submit"
+    class="w-full sm:w-auto bg-slate-900 hover:bg-black active:bg-slate-950 transition text-white px-10 py-3 rounded-xl font-semibold"
+  >
+    {submitLabel}
+  </button>
+
+  <p class="text-xs text-slate-500">We typically respond within 1 business day. Your information is kept confidential. Submissions are protected by honeypot + Formspree's spam filters.</p>
+</form>
+
+<!-- Formspree + reCAPTCHA handler -->
+<script>
+  import { rememberLead } from '../lib/analytics';
+
+  const forms = document.querySelectorAll('form[data-fm-contact-form]');
+
+  forms.forEach((form) => {
+    if (form.dataset.fmBound === '1') return;
+    form.dataset.fmBound = '1';
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const emailField = form.querySelector('input[name="email"]');
+      const nameField = form.querySelector('input[name="name"]');
+
+      // Set dynamic _replyto
+      let replyto = form.querySelector('input[name="_replyto"]');
+      if (!replyto && emailField) {
+        replyto = document.createElement('input');
+        replyto.type = 'hidden';
+        replyto.name = '_replyto';
+        form.appendChild(replyto);
+      }
+      if (replyto && emailField) {
+        replyto.value = emailField.value;
+      }
+
+      // Enhance subject with name
+      let subject = form.querySelector('input[name="_subject"]');
+      if (subject && nameField && nameField.value) {
+        const prefix = form.getAttribute('data-subject-prefix') || 'Website Contact';
+        subject.value = `${prefix}: ${nameField.value}`;
+      }
+
+      // reCAPTCHA v3 (if key is configured and CAPTCHA enabled in Formspree)
+      const recaptchaResponse = form.querySelector('.g-recaptcha-response');
+      const recaptchaKey = import.meta.env.PUBLIC_RECAPTCHA_SITE_KEY;
+
+      if (recaptchaResponse && recaptchaKey) {
+        try {
+          // Wait for the reCAPTCHA script to load if not yet
+          if (typeof grecaptcha === 'undefined') {
+            await new Promise((resolve) => {
+              const interval = setInterval(() => {
+                if (typeof grecaptcha !== 'undefined') {
+                  clearInterval(interval);
+                  resolve();
+                }
+              }, 100);
+              // timeout after 5s
+              setTimeout(() => {
+                clearInterval(interval);
+                resolve();
+              }, 5000);
+            });
+          }
+          if (typeof grecaptcha !== 'undefined') {
+            await new Promise((resolve) => grecaptcha.ready(resolve));
+            const token = await grecaptcha.execute(recaptchaKey, { action: 'submit' });
+            recaptchaResponse.value = token;
+          } else {
+            console.warn('reCAPTCHA library not loaded');
+            // If required, we can block submit
+          }
+        } catch (err) {
+          console.error('reCAPTCHA error:', err);
+        }
+        // If we have a key but no token, block to avoid the error page
+        if (!recaptchaResponse.value) {
+          alert('reCAPTCHA validation failed. Please refresh and try again.');
+          return;
+        }
+      }
+
+      // The success page reads this marker and reports a separate lead_thank_you_view.
+      rememberLead('contact');
+      // Send generate_lead now (beacon + callback, ~800ms cap) so it reaches GA4 before we leave for Formspree.
+      if (typeof window.fmSubmitLead === 'function') {
+        window.fmSubmitLead('contact', () => form.submit());
+      } else {
+        form.submit();
+      }
+    });
+  });
+</script>

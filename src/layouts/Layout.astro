@@ -34,6 +34,8 @@ const {
 
 const isInternal = variant === 'internal';
 const hideFromSearch = noindex || isInternal;
+// noindex pages such as /success still need GA4 (thank-you view). Only internal admin/tech pages skip analytics.
+const skipAnalytics = isInternal;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = image.startsWith('http') ? image : new URL(image, Astro.site).href;
 const crumbItems = breadcrumbs ?? [
@@ -165,10 +167,10 @@ const structuredData = {
     )}
 
     <!-- Plausible stays. GA4 is a second product and loads only on the public production host. -->
-    {!hideFromSearch && (
+    {!skipAnalytics && (
       <script defer data-domain="freedommobilityny.com" src="https://plausible.io/js/script.js"></script>
     )}
-    {!hideFromSearch && (
+    {!skipAnalytics && (
       <>
         <style is:inline>{'html.fm-welcome-pending [data-welcome-copy]{visibility:hidden}'}</style>
         <script is:inline set:html={welcomePaintSource()} />
@@ -178,7 +180,7 @@ const structuredData = {
 
     <title>{title}</title>
   </head>
-  <body class="bg-white text-slate-900 font-sans antialiased overflow-x-hidden" data-fm-analytics={hideFromSearch ? undefined : 'on'}>
+  <body class="bg-white text-slate-900 font-sans antialiased overflow-x-hidden" data-fm-analytics={skipAnalytics ? undefined : 'on'}>
     {isInternal ? (
       <>
       <InternalPinGate />

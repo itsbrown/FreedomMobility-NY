@@ -68,7 +68,7 @@ const recaptchaSiteKey = import.meta.env.PUBLIC_RECAPTCHA_SITE_KEY || '';
         {recaptchaSiteKey && <script src={`https://www.google.com/recaptcha/api.js?render=${recaptchaSiteKey}`}></script>}
         <form id="schedule-form" action={formspreeEndpoint} method="POST" class="space-y-5">
           <input type="hidden" name="_subject" value="Schedule request: evaluation" />
-          <input type="hidden" name="_next" value="/success" />
+          <input type="hidden" name="_next" value="https://freedommobilityny.com/success/" />
           <input type="hidden" name="source" value="Website - Schedule page" />
           <input type="hidden" name="visit_type" id="visit-type-field" value="Free in-home evaluation" />
           <input type="hidden" name="g-recaptcha-response" id="g-recaptcha-response" />
@@ -288,7 +288,12 @@ const recaptchaSiteKey = import.meta.env.PUBLIC_RECAPTCHA_SITE_KEY || '';
         } catch (err) {
           /* storage unavailable: skip the lead event rather than block the form */
         }
-        form.submit();
+        // Send generate_lead now (beacon + callback, ~800ms cap) so it reaches GA4 before we leave for Formspree.
+        if (typeof window.fmSubmitLead === "function") {
+          window.fmSubmitLead("schedule", function () { form.submit(); });
+        } else {
+          form.submit();
+        }
       });
     }
   })();

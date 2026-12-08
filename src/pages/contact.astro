@@ -25,7 +25,7 @@ import Layout from '../layouts/Layout.astro';
         >
           <!-- Formspree specific fields -->
           <input type="hidden" name="_subject" value="New Contact Form Submission - Freedom Mobility NY" />
-          <input type="hidden" name="_next" value="/success" />
+          <input type="hidden" name="_next" value="https://freedommobilityny.com/success/" />
           <input type="hidden" name="source" value="Website - Contact Form" />
 
           <!-- reCAPTCHA response token (populated by the script below when CAPTCHA is enabled) -->
@@ -150,9 +150,14 @@ import Layout from '../layouts/Layout.astro';
                 }
               }
 
-              // Now submit the form. The success page reads this marker; the form fields stay out of analytics.
+              // The success page reads this marker and reports a separate lead_thank_you_view.
               rememberLead('contact');
-              form.submit();
+              // Send generate_lead now (beacon + callback, ~800ms cap) so it reaches GA4 before we leave for Formspree.
+              if (typeof window.fmSubmitLead === 'function') {
+                window.fmSubmitLead('contact', () => form.submit());
+              } else {
+                form.submit();
+              }
             });
           }
         </script>

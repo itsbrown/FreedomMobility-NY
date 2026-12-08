@@ -14,7 +14,7 @@ export const GA_MEASUREMENT_ID = 'G-GD5R53T6FM';
 export const LEAD_STORAGE_KEY = 'fm_lead';
 export const LEAD_TTL_MS = 30 * 60 * 1000;
 
-export const LEAD_FORMS = ['contact', 'stairs_guide', 'schedule'] as const;
+export const LEAD_FORMS = ['contact', 'stairs_guide', 'schedule', 'home_quote'] as const;
 export type LeadForm = (typeof LEAD_FORMS)[number];
 
 export const GUIDE_ID = 'stairs-where-to-start';
@@ -124,7 +124,14 @@ export function sanitizeEventParams(params: Record<string, unknown> | null | und
   const channel = source.channel;
   if (channel === 'email' || channel === 'page') out.channel = channel;
   const form = source.form;
-  if (form === 'contact' || form === 'stairs_guide' || form === 'schedule') out.form = form;
+  if (typeof form === 'string' && isLeadForm(form)) out.form = form;
+  const formName = source.form_name;
+  if (typeof formName === 'string' && isLeadForm(formName)) out.form_name = formName;
+  const eventPagePath = source.page_path;
+  if (typeof eventPagePath === 'string' && eventPagePath.charAt(0) === '/') {
+    const cleanPath = pagePath(eventPagePath);
+    if (cleanPath === eventPagePath) out.page_path = cleanPath;
+  }
   const guide = source.guide;
   if (guide === 'stairs-where-to-start') out.guide = guide;
   const result = source.result;
@@ -150,13 +157,19 @@ export function isAllowedEvent(name: string): boolean {
   return name === 'click_contact'
     || name === 'phone_click'
     || name === 'generate_lead'
+    || name === 'lead_thank_you_view'
     || name === 'guide_start'
     || name === 'guide_complete'
     || name === 'personalization_view';
 }
 
+export function isLeadForm(value: string): value is LeadForm {
+  // Literal list (not LEAD_FORMS) because this function is inlined into the browser boot script.
+  return ['contact', 'stairs_guide', 'schedule', 'home_quote'].indexOf(value) !== -1;
+}
+
 export function createLeadMarker(form: string, now = Date.now()): string | null {
-  if (form !== 'contact' && form !== 'stairs_guide' && form !== 'schedule') return null;
+  if (!isLeadForm(form)) return null;
   return JSON.stringify({ form, t: now });
 }
 
@@ -164,7 +177,7 @@ export function readLeadMarker(raw: string | null, now = Date.now()): LeadForm |
   if (!raw || raw.length > 200) return null;
   try {
     const data = JSON.parse(raw) as { form?: unknown; t?: unknown };
-    if (!data || (data.form !== 'contact' && data.form !== 'stairs_guide' && data.form !== 'schedule')) return null;
+    if (!data || typeof data.form !== 'string' || !isLeadForm(data.form)) return null;
     if (typeof data.t !== 'number' || !Number.isFinite(data.t)) return null;
     if (now - data.t > LEAD_TTL_MS || data.t > now + 60_000) return null;
     return data.form;
@@ -201,6 +214,8 @@ export function guideCompleteParams(result: string): { guide: string; result: st
 declare global {
   interface Window {
     fmTrack?: (name: string, params?: Record<string, unknown>) => void;
+    /** Sends generate_lead, then calls done once GA confirms or ~800ms passes. */
+    fmSubmitLead?: (formName: string, done?: () => void) => void;
     dataLayer?: unknown[];
     gtag?: (...args: unknown[]) => void;
     __fmWelcomeExpired?: boolean;
@@ -217,20 +232,22 @@ export function placeFromAnchor(anchor: Element): string {
 }
 
 export function bootClickTracking(doc: Document = document): void {
+  // Capture phase so the event is recorded even if another handler stops propagation.
   doc.addEventListener('click', (event) => {
     const target = event.target;
     if (!(target instanceof Element)) return;
     const anchor = target.closest('a');
     if (!anchor) return;
-    const href = anchor.getAttribute('href') || '';
+    const href = (anchor.getAttribute('href') || '').trim();
+    const scheme = href.slice(0, 4).toLowerCase();
     const place = placeFromAnchor(anchor);
     const track = window.fmTrack;
     if (typeof track !== 'function') return;
-    if (href.indexOf('tel:') === 0) {
+    if (scheme === 'tel:') {
       track('phone_click', { place });
       return;
     }
-    if (href.indexOf('mailto:') === 0) {
+    if (href.slice(0, 7).toLowerCase() === 'mailto:') {
       track('click_contact', { place, channel: 'email' });
       return;
     }
@@ -244,7 +261,7 @@ export function bootClickTracking(doc: Document = document): void {
     }
     const normalized = pagePath(path).replace(/\/+$/, '') || '/';
     if (normalized === '/contact') track('click_contact', { place, channel: 'page' });
-  });
+  }, true);
 }
 
 function bootBody(): string {
@@ -253,7 +270,30 @@ window.fmTrack = function fmTrack(name, params) {
   if (!hostAllowed(location.hostname)) return;
   if (!isAllowedEvent(name)) return;
   var clean = sanitizeEventParams(params || {});
+  if (name === 'phone_click' || name === 'generate_lead') clean.transport_type = 'beacon';
   if (typeof window.gtag === 'function') window.gtag('event', name, clean);
+};
+window.fmSubmitLead = function fmSubmitLead(formName, done) {
+  var finished = false;
+  var finish = function () {
+    if (finished) return;
+    finished = true;
+    if (typeof done === 'function') done();
+  };
+  try {
+    if (hostAllowed(location.hostname) && typeof window.gtag === 'function' && isLeadForm(formName)) {
+      var clean = sanitizeEventParams({ form_name: formName, page_path: pagePath(location.pathname) });
+      clean.transport_type = 'beacon';
+      clean.event_timeout = 800;
+      clean.event_callback = finish;
+      window.gtag('event', 'generate_lead', clean);
+      setTimeout(finish, 800);
+      return;
+    }
+  } catch (err) {
+    /* never block the form on analytics */
+  }
+  finish();
 };
 if (!hostAllowed(location.hostname)) return;
 window.dataLayer = window.dataLayer || [];
@@ -319,6 +359,8 @@ export function analyticsBootSource(): string {
     sanitizeEventParams.toString() +
     '\n' +
     isAllowedEvent.toString() +
+    '\n' +
+    isLeadForm.toString() +
     '\n' +
     '(function(){\n' +
     bootBody() +

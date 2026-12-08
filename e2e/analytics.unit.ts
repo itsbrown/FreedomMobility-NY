@@ -91,7 +91,8 @@ describe('GA4 page view boot', () => {
     });
     const events = layer.filter((entry) => entry[0] === 'event');
     assert.equal(events.length, 1);
-    assert.equal(JSON.stringify(events[0][2]), JSON.stringify({ form: 'contact' }));
+    // generate_lead uses beacon transport so the hit survives the Formspree navigation.
+    assert.equal(JSON.stringify(events[0][2]), JSON.stringify({ form: 'contact', transport_type: 'beacon' }));
 
     windowRecord.fmTrack('not_a_real_event', { form: 'contact' });
     assert.equal(layer.filter((entry) => entry[0] === 'event').length, 1);

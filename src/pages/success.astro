@@ -5,6 +5,7 @@ import Layout from '../layouts/Layout.astro';
 <Layout 
   title="Thank You | Free Consultation Request Received | Freedom Mobility NY"
   description="Thank you for contacting Freedom Mobility NY. Your free in-home consultation request for stairlifts, ramps or lifts in Rochester, Buffalo or Syracuse has been received."
+  noindex={true}
 >
   <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 text-center">
     <div class="mx-auto mb-8 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100">
@@ -36,7 +37,9 @@ import Layout from '../layouts/Layout.astro';
   <script>
     import { consumeLead } from '../lib/analytics';
 
+    // generate_lead is sent at submit time by fmSubmitLead. This page reports a separate
+    // lead_thank_you_view so one submission is not counted as two leads.
     const form = consumeLead();
-    if (form) window.fmTrack?.('generate_lead', { form });
+    if (form) window.fmTrack?.('lead_thank_you_view', { form_name: form, page_path: window.location.pathname });
   </script>
 </Layout>

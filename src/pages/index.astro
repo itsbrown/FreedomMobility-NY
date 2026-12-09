@@ -59,6 +59,81 @@ const featuredLocations = locations.filter(l => ['rochester', 'buffalo', 'syracu
     </div>
   </section>
 
+  <!-- Quick quote form -->
+  <section id="quote" aria-labelledby="quote-heading" class="bg-white border-b border-slate-200 py-10 md:py-14">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-slate-50 border border-slate-200 rounded-3xl p-5 sm:p-8 md:p-10 grid md:grid-cols-12 gap-6 md:gap-10">
+        <div class="md:col-span-5">
+          <div class="text-sky-700 font-semibold tracking-widest text-sm mb-2">FREE QUOTE</div>
+          <h2 id="quote-heading" class="text-2xl md:text-3xl font-bold tracking-tight mb-3">Get a free quote</h2>
+          <p class="text-slate-700">
+            Tell us a little about what you need. A local Freedom Mobility NY team member will follow up to answer your questions and set up your free in-home consultation.
+          </p>
+          <p class="mt-4 text-slate-700">
+            Prefer to talk?
+            <a href="tel:5854880771" data-fm-place="home_quote" class="font-semibold text-sky-700 underline hover:text-sky-800">Call (585) 488-0771</a>
+          </p>
+          <p class="mt-1 text-sm text-slate-600">Monday–Friday, 8:00 AM – 6:00 PM</p>
+        </div>
+
+        <form
+          id="home-quote-form"
+          action={import.meta.env.PUBLIC_FORMSPREE_ENDPOINT || 'https://formspree.io/f/xbdvzado'}
+          method="POST"
+          class="md:col-span-7 space-y-4"
+        >
+          <input type="hidden" name="_subject" value="Homepage Quote Request - Freedom Mobility NY" />
+          <input type="hidden" name="_next" value="https://freedommobilityny.com/success/" />
+          <input type="hidden" name="form_name" value="home_quote" />
+          <input type="hidden" name="source" value="Website - Homepage Quote Form" />
+          <div class="hidden" aria-hidden="true">
+            <label for="home-quote-bot-field">Don’t fill this out if you're human:</label>
+            <input id="home-quote-bot-field" type="text" name="_gotcha" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="home-quote-name" class="block text-sm font-medium mb-1.5 text-slate-800">Name <span aria-hidden="true" class="text-red-700">*</span></label>
+              <input id="home-quote-name" type="text" name="name" required autocomplete="name" class="w-full bg-white border border-slate-400 focus:border-sky-600 focus:ring-1 focus:ring-sky-600 rounded-lg px-4 py-2.5 text-base sm:text-sm text-slate-900" />
+            </div>
+            <div>
+              <label for="home-quote-phone" class="block text-sm font-medium mb-1.5 text-slate-800">Phone <span aria-hidden="true" class="text-red-700">*</span></label>
+              <input id="home-quote-phone" type="tel" name="phone" required autocomplete="tel" inputmode="tel" class="w-full bg-white border border-slate-400 focus:border-sky-600 focus:ring-1 focus:ring-sky-600 rounded-lg px-4 py-2.5 text-base sm:text-sm text-slate-900" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="home-quote-email" class="block text-sm font-medium mb-1.5 text-slate-800">Email <span class="font-normal text-slate-600">(optional)</span></label>
+              <input id="home-quote-email" type="email" name="email" autocomplete="email" inputmode="email" class="w-full bg-white border border-slate-400 focus:border-sky-600 focus:ring-1 focus:ring-sky-600 rounded-lg px-4 py-2.5 text-base sm:text-sm text-slate-900" />
+            </div>
+            <div>
+              <label for="home-quote-service" class="block text-sm font-medium mb-1.5 text-slate-800">What can we help with?</label>
+              <select id="home-quote-service" name="service" class="w-full border border-slate-400 focus:border-sky-600 focus:ring-1 focus:ring-sky-600 rounded-lg px-4 py-2.5 text-base sm:text-sm bg-white text-slate-900">
+                <option value="">Please select…</option>
+                <option value="Stairlift">Stairlift</option>
+                <option value="Ramp">Ramp</option>
+                <option value="Lift">Lift</option>
+                <option value="Repair">Repair</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="home-quote-message" class="block text-sm font-medium mb-1.5 text-slate-800">Short message <span class="font-normal text-slate-600">(optional)</span></label>
+            <textarea id="home-quote-message" name="message" rows="3" class="w-full bg-white border border-slate-400 focus:border-sky-600 focus:ring-1 focus:ring-sky-600 rounded-lg px-4 py-2.5 text-base sm:text-sm text-slate-900" placeholder="For example: straight staircase, looking for a quote"></textarea>
+          </div>
+
+          <button type="submit" class="w-full sm:w-auto bg-slate-900 hover:bg-black active:bg-slate-950 transition text-white px-8 py-3 rounded-xl font-semibold">
+            Request My Free Quote
+          </button>
+          <p class="text-xs text-slate-600">Required fields are marked *. We typically respond within 1 business day.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
   <!-- Trust bar -->
   <div class="border-b border-slate-200 bg-slate-50 py-3">
     <div class="max-w-7xl mx-auto px-4 text-center text-xs sm:text-sm text-slate-600 flex flex-wrap justify-center gap-x-8 gap-y-1 font-medium">
@@ -252,3 +327,36 @@ const featuredLocations = locations.filter(l => ['rochester', 'buffalo', 'syracu
     </div>
   </section>
 </Layout>
+
+<script>
+  import { rememberLead } from '../lib/analytics';
+
+  const quoteForm = document.getElementById('home-quote-form') as HTMLFormElement | null;
+  if (quoteForm) {
+    quoteForm.addEventListener('submit', (event) => {
+      // The browser only fires submit after its own required/email validation passes.
+      event.preventDefault();
+
+      const emailField = quoteForm.querySelector<HTMLInputElement>('input[name="email"]');
+      let replyto = quoteForm.querySelector<HTMLInputElement>('input[name="_replyto"]');
+      if (emailField && emailField.value) {
+        if (!replyto) {
+          replyto = document.createElement('input');
+          replyto.type = 'hidden';
+          replyto.name = '_replyto';
+          quoteForm.appendChild(replyto);
+        }
+        replyto.value = emailField.value;
+      }
+
+      // The success page reads this marker and reports a separate lead_thank_you_view.
+      rememberLead('home_quote');
+      // Send generate_lead now (beacon + callback, ~800ms cap) so it reaches GA4 before we leave for Formspree.
+      if (typeof window.fmSubmitLead === 'function') {
+        window.fmSubmitLead('home_quote', () => quoteForm.submit());
+      } else {
+        quoteForm.submit();
+      }
+    });
+  }
+</script>

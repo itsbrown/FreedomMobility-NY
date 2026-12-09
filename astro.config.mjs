@@ -15,7 +15,7 @@ export default defineConfig({
       changefreq: 'weekly',
       priority: 0.7,
       lastmod: new Date(),
-      filter: (page) => !page.includes('/tech/') && !page.includes('/admin') && !page.endsWith('/blog/'),
+      filter: (page) => !page.includes('/tech/') && !page.includes('/admin') && !page.endsWith('/blog/') && !page.includes('/success'),
       serialize: (item) => {
         if (item.url.includes('/resources/')) {
           return { ...item, changefreq: 'monthly', priority: item.url.endsWith('/resources/') ? 0.8 : 0.75 };

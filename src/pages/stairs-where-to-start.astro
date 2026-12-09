@@ -144,7 +144,7 @@ const questions = [
           class="space-y-5 bg-white border border-slate-200 rounded-2xl p-6 md:p-7"
         >
           <input type="hidden" name="_subject" value="Free Assessment Request - Where to Start Guide" />
-          <input type="hidden" name="_next" value="/success" />
+          <input type="hidden" name="_next" value="https://freedommobilityny.com/success/" />
           <input type="hidden" name="source" value="Website - Where to Start Guide" />
           <input type="hidden" name="lead_tag" value="Didn't know where to start" />
           <input type="hidden" name="guide_answers" id="guide-answers" value="" />
@@ -335,7 +335,12 @@ const questions = [
           if (!token.value) { alert('reCAPTCHA validation failed. Please refresh and try again.'); return; }
         }
         rememberLead('stairs_guide');
-        aForm.submit();
+        // Send generate_lead now (beacon + callback, ~800ms cap) so it reaches GA4 before we leave for Formspree.
+        if (typeof window.fmSubmitLead === 'function') {
+          window.fmSubmitLead('stairs_guide', () => aForm.submit());
+        } else {
+          aForm.submit();
+        }
       });
     }
   </script>

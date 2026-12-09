@@ -1,0 +1,297 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { Image } from 'astro:assets';
+import stairliftImg from '../assets/stairlift-curved.jpg';
+
+const title = 'Stairlift & Chair Lift Repair in Rochester NY | Buffalo & Syracuse Service';
+const description = 'Stairlift and chair lift repair in Rochester, Buffalo, and Syracuse, NY. We service straight and curved stairlifts from most major brands, including Acorn, Bruno, Harmar, Stannah, and Handicare. Call (585) 488-0771.';
+
+const faqs = [
+  {
+    question: 'Do you repair Acorn stairlifts near me?',
+    answer: 'Yes. Freedom Mobility NY repairs and services Acorn stairlifts and chair lifts in Rochester, Buffalo, Syracuse, and surrounding communities. Call (585) 488-0771 or request a service visit online.',
+  },
+  {
+    question: 'Who repairs chair lifts near Rochester, NY?',
+    answer: 'Freedom Mobility NY repairs chair lifts and stairlifts for homes in the greater Rochester, Buffalo, and Syracuse areas. Call (585) 488-0771 or use the service request form to schedule a visit.',
+  },
+  {
+    question: 'What stairlift problems can you diagnose?',
+    answer: 'Freedom Mobility NY commonly diagnoses stairlifts and chair lifts that are beeping or showing error codes, have battery or charging problems, will not move, have remote issues, or need track and rail attention. A technician will inspect the lift in your home and explain what they find.',
+  },
+  {
+    question: 'Do you service stairlifts you did not install?',
+    answer: 'Yes. We service most major brands of stairlifts and chair lifts, including units we did not originally install. Share the brand and a short description of the problem when you call or submit the form.',
+  },
+  {
+    question: 'Do you offer preventive stairlift maintenance?',
+    answer: 'Yes. Freedom Mobility NY offers preventive maintenance and safety checks for stairlifts and chair lifts so wear can be caught before the lift stops working. Call (585) 488-0771 or request a maintenance visit online.',
+  },
+  {
+    question: 'How do I request stairlift or chair lift repair?',
+    answer: 'Call Freedom Mobility NY at (585) 488-0771 or fill out the service request form on this page. Tell us the brand if you know it, what the lift is doing, and where you are located in the Rochester, Buffalo, or Syracuse area. We typically respond to form submissions within 1 business day.',
+  },
+  {
+    question: 'What areas do you serve for stairlift repair?',
+    answer: 'Freedom Mobility NY provides stairlift and chair lift repair in Rochester, Buffalo, Syracuse, and surrounding communities in Western and Central New York.',
+  },
+  {
+    question: 'How much does stairlift repair cost?',
+    answer: 'Stairlift and chair lift repair cost depends on the issue, the parts required, and the model. Freedom Mobility NY will provide a quote after diagnosing the lift in your home. Call (585) 488-0771 or request a service visit to get started.',
+  },
+];
+
+const extraJsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': 'https://freedommobilityny.com/stairlift-repair#service',
+    'name': 'Stairlift and Chair Lift Repair',
+    'serviceType': 'Stairlift and chair lift repair and maintenance',
+    'description': description,
+    'url': 'https://freedommobilityny.com/stairlift-repair',
+    'provider': {
+      '@type': 'LocalBusiness',
+      '@id': 'https://freedommobilityny.com/#localbusiness',
+      'name': 'Freedom Mobility NY',
+      'telephone': '(585) 488-0771',
+      'email': 'info@freedommobilityny.com',
+      'address': {
+        '@type': 'PostalAddress',
+        'addressLocality': 'Rochester',
+        'addressRegion': 'NY',
+        'addressCountry': 'US',
+      },
+    },
+    'areaServed': [
+      { '@type': 'City', 'name': 'Rochester' },
+      { '@type': 'City', 'name': 'Buffalo' },
+      { '@type': 'City', 'name': 'Syracuse' },
+    ],
+    'hoursAvailable': {
+      '@type': 'OpeningHoursSpecification',
+      'dayOfWeek': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+      'opens': '08:00',
+      'closes': '18:00',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    'mainEntity': faqs.map((faq) => ({
+      '@type': 'Question',
+      'name': faq.question,
+      'acceptedAnswer': {
+        '@type': 'Answer',
+        'text': faq.answer,
+      },
+    })),
+  },
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  extraJsonLd={extraJsonLd}
+  breadcrumbs={[
+    { name: 'Home', href: 'https://freedommobilityny.com/' },
+    { name: 'Stairlift Repair', href: 'https://freedommobilityny.com/stairlift-repair' },
+  ]}
+>
+  <!--
+    TODO(Corey/Brian): Confirm whether Freedom Mobility NY is a factory-authorized service provider for any brand, and whether any repair or workmanship warranty is offered. Do not publish those claims until verified.
+    TODO(Corey/Brian): Add a typical service-call or diagnostic fee, and any parts-pricing guidance, if you want prices on this page.
+    TODO(Corey/Brian): Confirm typical response times (same-day, next-day, or after-hours emergency service) before publishing them.
+    TODO(Corey/Brian): Confirm whether a formal preventive-maintenance plan or annual inspection package exists, including what is included and pricing.
+    TODO(Corey/Brian): Confirm the complete list of brands you routinely service, and any you cannot service.
+    TODO(Corey/Brian): Confirm technician certifications or training credentials if you want them listed.
+  -->
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+    <nav class="text-sm mb-6 text-slate-500">
+      <a href="/" class="hover:text-slate-700">Home</a> <span class="mx-1">/</span>
+      <span class="text-slate-700">Stairlift Repair</span>
+    </nav>
+
+    <div class="grid lg:grid-cols-2 gap-x-12 gap-y-10 items-start">
+      <div>
+        <span class="text-sky-600 font-semibold tracking-wider text-sm">REPAIR &amp; SERVICE • ROCHESTER, BUFFALO, SYRACUSE</span>
+        <h1 class="text-4xl md:text-5xl font-bold tracking-tighter mt-3 mb-6">Stairlift &amp; Chair Lift Repair in Rochester, NY</h1>
+
+        <div class="prose prose-lg text-slate-700 max-w-prose">
+          <p>
+            Freedom Mobility NY repairs and services straight and curved stairlifts and chair lifts for homes in Rochester, Buffalo, Syracuse, and surrounding communities. If your lift is beeping, showing an error code, will not move, or is not charging, call <a href="tel:5854880771">(585) 488-0771</a> or request a service visit online.
+          </p>
+          <p>
+            Chair lift is another name many families use for a stairlift. Whether you need repair, a safety check, or ongoing maintenance, our local technicians work on indoor and outdoor units from most major brands.
+          </p>
+        </div>
+
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="tel:5854880771" data-fm-place="stairlift-repair" class="bg-slate-900 text-white px-7 py-3 rounded-xl font-semibold inline-flex items-center">(585) 488-0771</a>
+          <a href="#request-service" class="border px-7 py-3 rounded-xl font-semibold inline-flex items-center">Request service</a>
+        </div>
+      </div>
+
+      <div class="rounded-3xl overflow-hidden border border-slate-200 shadow">
+        <Image src={stairliftImg} alt="Curved stairlift in a residential home" class="w-full" width="800" height="600" loading="eager" decoding="async" />
+        <div class="bg-white p-6 text-sm text-slate-600">
+          We service straight and curved stairlifts already installed in homes across Western and Central New York. Looking for a new lift instead? See our <a href="/stairlifts" class="text-sky-600 hover:underline font-medium">stairlift installation page</a>.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="bg-slate-50 border-t border-b py-12 md:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-2xl md:text-3xl font-semibold tracking-tight mb-3">What we repair and service</h2>
+      <p class="text-slate-700 max-w-3xl mb-8">
+        We work on straight stairlifts, custom curved stairlifts, and indoor or outdoor chair lifts. If the lift is already in your home and it is not running the way it should, we can inspect it and explain the repair options.
+      </p>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="bg-white border border-slate-200 rounded-2xl p-6">
+          <h3 class="font-semibold text-lg mb-2">Beeping and error codes</h3>
+          <p class="text-sm text-slate-600">A beeping stairlift or an error code on the display usually means the lift has stopped itself for safety. We diagnose the code or alert and identify the cause.</p>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-6">
+          <h3 class="font-semibold text-lg mb-2">Battery and charging</h3>
+          <p class="text-sm text-slate-600">If the chair lift moves slowly, stops mid-stair, or will not hold a charge, the batteries or charger may need service or replacement.</p>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-6">
+          <h3 class="font-semibold text-lg mb-2">Lift not moving</h3>
+          <p class="text-sm text-slate-600">A lift that will not start, stops on the rail, or only travels in one direction should be inspected before anyone tries to force it to move.</p>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-6">
+          <h3 class="font-semibold text-lg mb-2">Remote and controls</h3>
+          <p class="text-sm text-slate-600">We service call/send remotes, armrest controls, and related electrical issues that keep you from calling the chair to the top or bottom landing.</p>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-6">
+          <h3 class="font-semibold text-lg mb-2">Track and rail</h3>
+          <p class="text-sm text-slate-600">Dirty, damaged, or misaligned track can cause noise, hesitation, or a complete stop. We inspect the rail, gears, and travel path.</p>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-6">
+          <h3 class="font-semibold text-lg mb-2">Seat, swivel, and safety parts</h3>
+          <p class="text-sm text-slate-600">Swivel seats, footrests, safety edges, and belts are part of a safe ride. We can inspect and service these components as part of a repair visit.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+    <div class="grid lg:grid-cols-2 gap-8">
+      <div class="rounded-2xl bg-slate-50 p-8">
+        <h2 class="font-semibold text-2xl tracking-tight mb-4">We service most major brands</h2>
+        <p class="text-slate-700 mb-5">
+          Our technicians repair and maintain stairlifts and chair lifts from most major manufacturers. Brand examples include Acorn, Bruno, Harmar, Stannah, and Handicare. If your lift is a different brand, still call — we can often help or tell you the next step after we know the model.
+        </p>
+        <div class="text-sm text-slate-600 grid grid-cols-2 gap-y-1 mb-4">
+          <span>Acorn</span>
+          <span>Bruno</span>
+          <span>Harmar</span>
+          <span>Stannah</span>
+          <span>Handicare</span>
+          <span class="text-slate-500">+ most other manufacturers</span>
+        </div>
+        <p class="text-sm text-slate-600">
+          Shop for a new lift on our <a href="/stairlifts" class="text-sky-600 hover:underline font-medium">stairlifts</a> page, or see other mobility equipment we <a href="/service" class="text-sky-600 hover:underline font-medium">service and repair</a>, including ramps and vertical platform lifts.
+        </p>
+      </div>
+
+      <div class="rounded-2xl bg-white p-8 border border-slate-200">
+        <h2 class="font-semibold text-2xl tracking-tight mb-4">Preventive maintenance</h2>
+        <p class="text-slate-700 mb-4">
+          A stairlift that is used every day will wear like any other machine. Preventive maintenance is a scheduled visit to inspect, clean, and adjust the lift so small issues are found before the chair stops on the stairs.
+        </p>
+        <ul class="space-y-2 text-sm text-slate-600">
+          <li class="flex gap-2"><span class="font-mono text-emerald-500">→</span> Safety inspection of the rail, seat, and controls</li>
+          <li class="flex gap-2"><span class="font-mono text-emerald-500">→</span> Battery and charging check</li>
+          <li class="flex gap-2"><span class="font-mono text-emerald-500">→</span> Cleaning and lubrication where the manufacturer allows it</li>
+          <li class="flex gap-2"><span class="font-mono text-emerald-500">→</span> A clear explanation of any recommended repairs</li>
+        </ul>
+        <p class="mt-5 text-sm text-slate-600">
+          If you already have a lift and want a checkup, request a maintenance visit below or call <a href="tel:5854880771" class="text-sky-600 hover:underline font-medium">(585) 488-0771</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="request-service" class="bg-slate-50 border-t border-b py-12 md:py-16 scroll-mt-24">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-5 gap-10">
+        <div class="lg:col-span-2">
+          <h2 class="text-2xl md:text-3xl font-semibold tracking-tight mb-4">How to request service</h2>
+          <ol class="space-y-4 text-slate-700">
+            <li class="flex gap-3">
+              <span class="font-semibold text-sky-600">1.</span>
+              <span>Call <a href="tel:5854880771" data-fm-place="stairlift-repair" class="font-semibold text-sky-600 hover:text-sky-700">(585) 488-0771</a> or fill out the form. Include the brand if you know it, what the lift is doing, and your city.</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="font-semibold text-sky-600">2.</span>
+              <span>We typically respond to online requests within 1 business day to schedule a visit during weekday hours, or by appointment in the evening or on a weekend.</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="font-semibold text-sky-600">3.</span>
+              <span>A technician inspects the stairlift or chair lift in your home, explains the issue, and provides a quote before repair work proceeds.</span>
+            </li>
+          </ol>
+          <p class="mt-6 text-sm text-slate-600">
+            Prefer email? Write to <a href="mailto:info@freedommobilityny.com" class="text-sky-600 hover:underline">info@freedommobilityny.com</a>. Hours are Monday–Friday, 8:00 AM – 6:00 PM, with evenings and weekends by appointment.
+          </p>
+        </div>
+        <div class="lg:col-span-3 bg-white border border-slate-200 rounded-3xl p-6 md:p-8">
+          <h3 class="font-semibold text-xl mb-1">Request a service visit</h3>
+          <p class="text-sm text-slate-600 mb-6">Use the same contact form we use across the site. Choose Service / Repair, or leave a note about the lift.</p>
+          <ContactForm
+            formId="stairlift-repair-form"
+            source="Website - Stairlift Repair Page"
+            subject="Stairlift Repair Request - Freedom Mobility NY"
+            subjectPrefix="Stairlift Repair Request"
+            defaultInterest="Service / Repair"
+            submitLabel="Request Service"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="max-w-5xl mx-auto px-4 py-12 border-t">
+    <h2 class="text-xl font-semibold mb-4">Stairlift repair in the areas we serve</h2>
+    <p class="text-slate-700 mb-6 max-w-3xl">
+      Freedom Mobility NY is based in Rochester and serves the greater Rochester, Buffalo, and Syracuse areas, plus surrounding communities in Western and Central New York.
+    </p>
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
+      <a href="/locations/rochester" class="p-4 border rounded hover:bg-slate-50">Rochester, NY →</a>
+      <a href="/locations/buffalo" class="p-4 border rounded hover:bg-slate-50">Buffalo, NY →</a>
+      <a href="/locations/syracuse" class="p-4 border rounded hover:bg-slate-50">Syracuse, NY →</a>
+    </div>
+    <p class="mt-3 text-xs text-slate-500">We also serve surrounding communities. <a href="/locations" class="underline">View all locations</a>.</p>
+  </section>
+
+  <section class="max-w-5xl mx-auto px-4 py-12">
+    <h2 class="text-2xl font-semibold tracking-tight mb-6">Frequently asked questions about stairlift and chair lift repair</h2>
+    <div class="space-y-4">
+      {faqs.map((faq) => (
+        <details class="border border-slate-200 rounded-xl p-4">
+          <summary class="font-medium cursor-pointer">{faq.question}</summary>
+          <p class="mt-2 text-slate-600">{faq.answer}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <div class="max-w-7xl mx-auto px-4 pb-16">
+    <div class="bg-slate-900 text-white rounded-3xl p-8 md:p-10 flex flex-col md:flex-row gap-8 items-center">
+      <div class="flex-1">
+        <div class="uppercase text-sky-400 tracking-widest text-xs mb-1">NEED THE LIFT RUNNING AGAIN?</div>
+        <div class="text-2xl font-semibold tracking-tight">Call Freedom Mobility NY or request a stairlift service visit today.</div>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a href="tel:5854880771" data-fm-place="stairlift-repair" class="whitespace-nowrap bg-white text-slate-900 px-8 py-3 rounded-xl font-semibold inline-block">(585) 488-0771</a>
+        <a href="/contact" class="whitespace-nowrap border border-white/30 hover:border-white px-8 py-3 rounded-xl font-semibold inline-block">Contact us</a>
+      </div>
+    </div>
+  </div>
+</Layout>

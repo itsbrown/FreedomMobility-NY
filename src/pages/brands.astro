@@ -7,42 +7,34 @@ const description = 'We partner with leading manufacturers including AmeriGlide,
 const brands = [
   {
     name: 'AmeriGlide',
-    url: 'https://ameriglide.com/',
     desc: 'Affordable, reliable stairlifts and vertical platform lifts designed for easy home installation and everyday use.'
   },
   {
     name: 'Stannah',
-    url: 'https://www.stannah.com/stairlifts/',
     desc: 'World-renowned British stairlifts known for exceptional quality, safety features, and elegant design that blends with any home.'
   },
   {
     name: 'Harmar',
-    url: 'https://www.harmar.com/',
     desc: 'Innovative vehicle lifts, stairlifts, and vertical platform lifts trusted for durability and smooth performance.'
   },
   {
     name: 'Bruno',
-    url: 'https://www.bruno.com/',
     desc: 'Premium American-made stairlifts and outdoor lifts built for reliability and backed by strong warranties.'
   },
   {
     name: 'Acorn',
-    url: 'https://www.acornstairlifts.com/',
     desc: 'One of the world’s largest stairlift manufacturers, offering straight and curved models with excellent value and service.'
   },
   {
     name: 'Handicare',
-    url: 'https://www.handicare.com/',
     desc: 'Comprehensive accessibility solutions including stairlifts, ramps, and transfer aids focused on independence and safety.'
   },
   {
     name: 'Savaria',
-    url: 'https://www.savaria.com/',
     desc: 'High-quality residential elevators, stairlifts, and vertical platform lifts with a reputation for innovation and customization.'
   },
   {
     name: 'Garaventa',
-    url: 'https://www.garaventa.com/',
     desc: 'Specialized lifting and accessibility equipment, including platform lifts and stair climbers engineered for demanding installations.'
   }
 ];
@@ -63,15 +55,7 @@ const brands = [
       {brands.map(brand => (
         <div class="group flex flex-col bg-white border border-slate-200 rounded-2xl p-6 hover:border-sky-200 hover:shadow-sm transition-all">
           <h2 class="text-2xl font-semibold mb-3 group-hover:text-sky-600 transition-colors">{brand.name}</h2>
-          <p class="text-slate-600 flex-1 mb-5">{brand.desc}</p>
-          <a 
-            href={brand.url} 
-            target="_blank" 
-            rel="noopener" 
-            class="inline-flex items-center text-sm font-medium text-sky-600 hover:text-sky-700 group-hover:underline"
-          >
-            Visit {brand.name} website →
-          </a>
+          <p class="text-slate-600 flex-1">{brand.desc}</p>
         </div>
       ))}
     </div>

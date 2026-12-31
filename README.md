@@ -169,7 +169,7 @@ Product photos and logos are stored in `public/images/`. Original source assets 
 ## Contact / Next Steps
 
 - Phone: (585) 488-0771
-- Email: info@freedommobilityny.com
+- Email: contact@freedommobilityny.com
 - Free consultations: /contact
 
 ## Lighthouse / Testing (P10)
